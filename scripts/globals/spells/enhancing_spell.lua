@@ -477,7 +477,11 @@ xi.spells.enhancing.calculateEnhancingDuration = function(caster, target, spell,
     ------------------------------
     -- Level penalty to duration.
     ------------------------------
-    if targetLevel < spellLevel then
+    local ignoreLevelPenalty =
+        (spellEffect == xi.effect.SNEAK and target:getEquipID(xi.slot.FEET) == xi.item.DREAM_BOOTS_P1) or
+        (spellEffect == xi.effect.INVISIBLE and target:getEquipID(xi.slot.HANDS) == xi.item.DREAM_MITTENS_P1)
+
+    if targetLevel < spellLevel and not ignoreLevelPenalty then
         duration = duration * targetLevel / spellLevel
     end
 
